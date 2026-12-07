@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiffeyOps — Custom Client &amp; Job Pipeline Portal</title>
+  <meta name="description" content="Demo 03: Custom full-stack web application demo for managing client leads, quotes, active jobs, and revenue metrics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="../styles/main.css" />
+  <link rel="stylesheet" href="./demos.css" />
+</head>
+<body>
+  <div class="demo-topbar">
+    <div class="container demo-topbar-inner">
+      <a href="../index.html" class="demo-back-link">← Back to Portfolio Hub</a>
+      <div class="demo-switcher" aria-label="Switch demo">
+        <a href="./dublinflow-plumbing.html">01 Plumbing</a>
+        <a href="./templebar-grooming.html">02 Booking</a>
+        <a href="./ops-portal.html" class="is-active">03 Ops Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="demo-header">
+    <div class="container demo-header-inner">
+      <div class="demo-brand">
+        <span class="brand-mark" aria-hidden="true">LO</span>
+        <span>LiffeyOps Portal</span>
+      </div>
+      <div style="display:flex;gap:0.75rem;align-items:center;">
+        <button type="button" class="btn btn-secondary" id="ops-reset-btn">Reset Demo Data</button>
+        <button type="button" class="btn btn-primary" id="ops-add-btn">+ New Client Job</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container section" style="padding-top:2.5rem;">
+    <div class="section-header" style="margin-bottom:1.5rem;">
+      <div>
+        <span class="hero-eyebrow" style="margin-bottom:0.4rem;">Custom Web Application Demo</span>
+        <h1 class="section-title" style="font-size:clamp(1.75rem,3vw,2.4rem);">Client &amp; Job Operations Pipeline</h1>
+        <p class="section-subtitle">
+          Built to replace scattered spreadsheets. Add jobs, filter by stage, search clients, and advance status with live metric updates.
+        </p>
+      </div>
+    </div>
+
+    <section class="ops-kpis" aria-label="Live pipeline metrics">
+      <div class="kpi-card">
+        <span>Total Pipeline Value</span>
+        <strong id="kpi-pipeline">€0</strong>
+      </div>
+      <div class="kpi-card">
+        <span>Completed Revenue</span>
+        <strong id="kpi-completed">€0</strong>
+      </div>
+      <div class="kpi-card">
+        <span>Active Jobs</span>
+        <strong id="kpi-active">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span>Completion Rate</span>
+        <strong id="kpi-rate">0%</strong>
+      </div>
+    </section>
+
+    <div class="ops-toolbar">
+      <div class="filter-pills" id="ops-filters" role="group" aria-label="Filter jobs by status">
+        <button type="button" class="filter-pill is-active" data-filter="All">All</button>
+        <button type="button" class="filter-pill" data-filter="Lead">Lead</button>
+        <button type="button" class="filter-pill" data-filter="Quoted">Quoted</button>
+        <button type="button" class="filter-pill" data-filter="InProgress">In Progress</button>
+        <button type="button" class="filter-pill" data-filter="Completed">Completed</button>
+      </div>
+      <div class="field" style="min-width:240px;">
+        <label for="ops-search" class="sr-only">Search clients or services</label>
+        <input id="ops-search" type="search" placeholder="Search client, area, or service..." />
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="ops-table">
+        <thead>
+          <tr>
+            <th>Job ID</th>
+            <th>Client / Business</th>
+            <th>Area</th>
+            <th>Scope</th>
+            <th>Value (EUR)</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="ops-table-body"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="ops-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+        <h2 id="modal-title" style="margin:0;font-size:1.3rem;">Add New Client Job</h2>
+        <button type="button" class="action-btn" id="ops-close-modal">Close</button>
+      </div>
+      <form id="ops-new-form" class="form-grid">
+        <div class="field field--full">
+          <label for="new-client">Client / Company Name</label>
+          <input id="new-client" type="text" placeholder="e.g. Grafton Dental Clinic" required />
+        </div>
+        <div class="field">
+          <label for="new-area">Location</label>
+          <input id="new-area" type="text" placeholder="e.g. Dublin 2" required />
+        </div>
+        <div class="field">
+          <label for="new-value">Value (€)</label>
+          <input id="new-value" type="number" min="50" step="10" placeholder="950" required />
+        </div>
+        <div class="field field--full">
+          <label for="new-scope">Project Scope</label>
+          <input id="new-scope" type="text" placeholder="e.g. Website + Online Booking Engine" required />
+        </div>
+        <div class="field field--full">
+          <button type="submit" class="btn btn-primary" id="ops-save-job">Save to Pipeline</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="container site-footer">
+    <span>LiffeyOps Client &amp; Job Portal (Interactive Demo 03)</span>
+    <a href="../index.html">Built by Dublin Digital Craft →</a>
+  </footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'liffeyops_demo_jobs_v1';
+      const STAGES = ['Lead', 'Quoted', 'InProgress', 'Completed'];
+      const STAGE_LABELS = {
+        Lead: 'Lead',
+        Quoted: 'Quoted',
+        InProgress: 'In Progress',
+        Completed: 'Completed'
+      };
+
+      const seedJobs = [
+        { id: 'JOB-104', client: 'Marry Heating & Plumbing', area: 'Dublin 15', scope: 'Service Site + Quote Calculator', value: 850, status: 'InProgress' },
+        { id: 'JOB-103', client: 'Beards & Barnets', area: 'Dublin 2', scope: 'Direct Booking System', value: 1100, status: 'Quoted' },
+        { id: 'JOB-102', client: 'Carcraft Crash Repairs', area: 'Dublin 3', scope: 'Photo Quote Portal + SEO', value: 1450, status: 'Completed' },
+        { id: 'JOB-101', client: 'Dundrum Physio Studio', area: 'Dublin 16', scope: 'Patient Intake + Calendar', value: 1900, status: 'Completed' },
+        { id: 'JOB-105', client: 'UrbanFlow Plumbing', area: 'Dublin 15', scope: 'Landing Page + Google Ads Funnel', value: 650, status: 'Lead' }
+      ];
+
+      let jobs = loadJobs();
+      let currentFilter = 'All';
+      let searchQuery = '';
+
+      function loadJobs() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : structuredClone(seedJobs);
+        } catch {
+          return structuredClone(seedJobs);
+        }
+      }
+
+      function saveJobs() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(jobs));
+        } catch {
+          // Ignore storage quota errors in restricted modes
+        }
+      }
+
+      function renderKPIs() {
+        const total = jobs.reduce((acc, j) => acc + j.value, 0);
+        const completed = jobs.filter((j) => j.status === 'Completed').reduce((acc, j) => acc + j.value, 0);
+        const activeCount = jobs.filter((j) => j.status !== 'Completed').length;
+        const rate = jobs.length ? Math.round((jobs.filter((j) => j.status === 'Completed').length / jobs.length) * 100) : 0;
+
+        document.getElementById('kpi-pipeline').textContent = `€${total.toLocaleString()}`;
+        document.getElementById('kpi-completed').textContent = `€${completed.toLocaleString()}`;
+        document.getElementById('kpi-active').textContent = `${activeCount}`;
+        document.getElementById('kpi-rate').textContent = `${rate}%`;
+      }
+
+      function renderTable() {
+        const tbody = document.getElementById('ops-table-body');
+        tbody.textContent = '';
+
+        const filtered = jobs.filter((job) => {
+          const matchesFilter = currentFilter === 'All' || job.status === currentFilter;
+          const q = searchQuery.toLowerCase();
+          const matchesSearch = !q || job.client.toLowerCase().includes(q) || job.area.toLowerCase().includes(q) || job.scope.toLowerCase().includes(q);
+          return matchesFilter && matchesSearch;
+        });
+
+        if (filtered.length === 0) {
+          const tr = document.createElement('tr');
+          const td = document.createElement('td');
+          td.colSpan = 7;
+          td.textContent = 'No jobs match the current filter.';
+          td.style.color = 'var(--text-muted)';
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+          return;
+        }
+
+        filtered.forEach((job) => {
+          const tr = document.createElement('tr');
+
+          const idTd = document.createElement('td');
+          idTd.style.fontFamily = 'var(--font-mono)';
+          idTd.textContent = job.id;
+
+          const clientTd = document.createElement('td');
+          const strong = document.createElement('strong');
+          strong.textContent = job.client;
+          clientTd.appendChild(strong);
+
+          const areaTd = document.createElement('td');
+          areaTd.textContent = job.area;
+
+          const scopeTd = document.createElement('td');
+          scopeTd.textContent = job.scope;
+
+          const valueTd = document.createElement('td');
+          valueTd.style.fontFamily = 'var(--font-mono)';
+          valueTd.textContent = `€${job.value.toLocaleString()}`;
+
+          const statusTd = document.createElement('td');
+          const badge = document.createElement('span');
+          badge.className = `status-badge status-${job.status}`;
+          badge.textContent = STAGE_LABELS[job.status];
+          statusTd.appendChild(badge);
+
+          const actionTd = document.createElement('td');
+          const nextIdx = STAGES.indexOf(job.status) + 1;
+          if (nextIdx < STAGES.length) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'action-btn';
+            btn.textContent = `Move to ${STAGE_LABELS[STAGES[nextIdx]]}`;
+            btn.addEventListener('click', () => {
+              job.status = STAGES[nextIdx];
+              saveJobs();
+              renderAll();
+            });
+            actionTd.appendChild(btn);
+          } else {
+            const done = document.createElement('span');
+            done.style.color = 'var(--text-muted)';
+            done.style.fontSize = '0.82rem';
+            done.textContent = 'Settled ✓';
+            actionTd.appendChild(done);
+          }
+
+          tr.append(idTd, clientTd, areaTd, scopeTd, valueTd, statusTd, actionTd);
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderAll() {
+        renderKPIs();
+        renderTable();
+      }
+
+      document.querySelectorAll('#ops-filters .filter-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('#ops-filters .filter-pill').forEach((p) => p.classList.remove('is-active'));
+          pill.classList.add('is-active');
+          currentFilter = pill.dataset.filter;
+          renderTable();
+        });
+      });
+
+      document.getElementById('ops-search').addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim();
+        renderTable();
+      });
+
+      const modal = document.getElementById('ops-modal');
+      document.getElementById('ops-add-btn').addEventListener('click', () => { modal.hidden = false; });
+      document.getElementById('ops-close-modal').addEventListener('click', () => { modal.hidden = true; });
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.hidden = true; });
+
+      document.getElementById('ops-new-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const client = document.getElementById('new-client').value.trim();
+        const area = document.getElementById('new-area').value.trim();
+        const value = Number(document.getElementById('new-value').value) || 500;
+        const scope = document.getElementById('new-scope').value.trim();
+        const nextNum = 106 + jobs.length;
+
+        jobs.unshift({
+          id: `JOB-${nextNum}`,
+          client,
+          area,
+          scope,
+          value,
+          status: 'Lead'
+        });
+
+        saveJobs();
+        e.target.reset();
+        modal.hidden = true;
+        renderAll();
+      });
+
+      document.getElementById('ops-reset-btn').addEventListener('click', () => {
+        jobs = structuredClone(seedJobs);
+        saveJobs();
+        renderAll();
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

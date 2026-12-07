@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Temple Bar Grooming Co. — Direct Online Barber Booking (Zero App Fees)</title>
+  <meta name="description" content="Demo 02: Boutique Dublin barbershop website with a built-in 3-step online booking engine and zero third-party commission fees." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="../styles/main.css" />
+  <link rel="stylesheet" href="./demos.css" />
+</head>
+<body>
+  <div class="demo-topbar">
+    <div class="container demo-topbar-inner">
+      <a href="../index.html" class="demo-back-link">← Back to Portfolio Hub</a>
+      <div class="demo-switcher" aria-label="Switch demo">
+        <a href="./dublinflow-plumbing.html">01 Plumbing</a>
+        <a href="./templebar-grooming.html" class="is-active">02 Booking</a>
+        <a href="./ops-portal.html">03 Ops Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="demo-header">
+    <div class="container demo-header-inner">
+      <div class="demo-brand">
+        <span class="brand-mark" aria-hidden="true">TB</span>
+        <span>Temple Bar Grooming Co.</span>
+      </div>
+      <nav class="demo-nav" aria-label="Shop navigation">
+        <a href="#book">Book Appointment</a>
+        <a href="#why-direct">Zero Commission</a>
+      </nav>
+      <a href="#book" class="btn btn-primary" id="barber-header-cta">Book Chair Now</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="container demo-hero-split">
+      <div>
+        <span class="hero-eyebrow">Temple Bar, Dublin 2 · Open 7 Days</span>
+        <h1>Precision cuts &amp; hot towel shaves, booked in 30 seconds.</h1>
+        <p>
+          Skip third-party booking apps and phone tag. Pick your treatment, preferred master barber, and live time slot directly on our site.
+        </p>
+        <div class="hero-actions">
+          <a href="#book" class="btn btn-primary" id="barber-hero-book-btn">Reserve Your Slot</a>
+          <a href="#why-direct" class="btn btn-secondary" id="barber-hero-info-btn">See Client Benefits</a>
+        </div>
+        <div class="trust-row">
+          <span><strong>4.9 ★</strong> (320+ Dublin Reviews)</span>
+          <span><strong>Zero</strong> Booking Fees</span>
+          <span><strong>Instant</strong> Confirmation</span>
+        </div>
+      </div>
+      <div class="hero-photo-frame">
+        <img src="../assets/templebar-barber-hero.jpg" alt="Temple Bar Grooming Co. interior with oak stations and leather chairs" />
+      </div>
+    </section>
+
+    <section class="section" id="book">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Direct Online Booking</h2>
+            <p class="section-subtitle">
+              Choose your service, barber, and preferred time. Your live summary updates automatically on the right.
+            </p>
+          </div>
+        </div>
+
+        <div class="booking-grid">
+          <div class="panel">
+            <h3 style="margin-top:0;">1. Select Service</h3>
+            <div class="service-options" id="service-options">
+              <button type="button" class="option-card is-selected" data-service="Skin Fade &amp; Style" data-price="35" data-duration="40 min" id="svc-fade">
+                <div>
+                  <strong>Skin Fade &amp; Style</strong>
+                  <small>40 min · Consultation, precision fade &amp; wash</small>
+                </div>
+                <span class="option-price">€35</span>
+              </button>
+              <button type="button" class="option-card" data-service="Cut &amp; Beard Sculpt" data-price="50" data-duration="60 min" id="svc-combo">
+                <div>
+                  <strong>Cut &amp; Beard Sculpt</strong>
+                  <small>60 min · Haircut, razor line-up &amp; hot towel finish</small>
+                </div>
+                <span class="option-price">€50</span>
+              </button>
+              <button type="button" class="option-card" data-service="Traditional Hot Towel Shave" data-price="32" data-duration="35 min" id="svc-shave">
+                <div>
+                  <strong>Traditional Hot Towel Shave</strong>
+                  <small>35 min · Essential oils, straight razor &amp; balm</small>
+                </div>
+                <span class="option-price">€32</span>
+              </button>
+            </div>
+
+            <h3 style="margin-top:1.75rem;">2. Choose Barber</h3>
+            <div class="barber-row" id="barber-options">
+              <button type="button" class="option-card is-selected" data-barber="Liam O'Connor" id="barber-liam">
+                <div>
+                  <strong>Liam O'Connor</strong>
+                  <small>Master Barber</small>
+                </div>
+              </button>
+              <button type="button" class="option-card" data-barber="Mateus Silva" id="barber-mateus">
+                <div>
+                  <strong>Mateus Silva</strong>
+                  <small>Fade Specialist</small>
+                </div>
+              </button>
+              <button type="button" class="option-card" data-barber="Any Available" id="barber-any">
+                <div>
+                  <strong>Any Available</strong>
+                  <small>Earliest slot</small>
+                </div>
+              </button>
+            </div>
+
+            <h3 style="margin-top:1.75rem;">3. Date &amp; Time Slot</h3>
+            <div class="form-grid" style="margin-bottom:1rem;">
+              <div class="field">
+                <label for="booking-date">Preferred Date</label>
+                <input id="booking-date" type="date" />
+              </div>
+              <div class="field">
+                <label for="booking-name">Your Name</label>
+                <input id="booking-name" type="text" placeholder="e.g. Jack Byrne" required />
+              </div>
+            </div>
+
+            <div class="slot-grid" id="slot-grid">
+              <button type="button" class="slot-btn is-selected" data-slot="10:30" id="slot-1030">10:30</button>
+              <button type="button" class="slot-btn" data-slot="11:30" id="slot-1130">11:30</button>
+              <button type="button" class="slot-btn" data-slot="13:00" id="slot-1300">13:00</button>
+              <button type="button" class="slot-btn" data-slot="14:30" id="slot-1430">14:30</button>
+              <button type="button" class="slot-btn" data-slot="16:00" id="slot-1600">16:00</button>
+              <button type="button" class="slot-btn" data-slot="17:15" id="slot-1715">17:15</button>
+              <button type="button" class="slot-btn" data-slot="18:30" id="slot-1830">18:30</button>
+              <button type="button" class="slot-btn" data-slot="19:15" id="slot-1915">19:15</button>
+            </div>
+          </div>
+
+          <aside class="estimate-box" aria-live="polite">
+            <span class="estimate-label">Appointment Summary</span>
+            <div class="estimate-range" id="booking-total">€35</div>
+            <ul class="estimate-breakdown">
+              <li><span>Treatment</span><strong id="sum-service">Skin Fade &amp; Style</strong></li>
+              <li><span>Duration</span><strong id="sum-duration">40 min</strong></li>
+              <li><span>Barber</span><strong id="sum-barber">Liam O'Connor</strong></li>
+              <li><span>Date &amp; Time</span><strong id="sum-datetime">Tomorrow · 10:30</strong></li>
+              <li><span>Booking Fee</span><strong>€0.00 (Direct)</strong></li>
+            </ul>
+            <button type="button" class="btn btn-primary" style="width:100%;" id="confirm-booking-btn">Confirm Appointment</button>
+            <div class="feedback-banner" id="booking-feedback" hidden></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why-direct">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Why Businesses Love Direct Booking</h2>
+        </div>
+        <div class="process-grid">
+          <div class="process-step">
+            <div class="step-num">01 / MARGIN</div>
+            <h3>0% Marketplace Fees</h3>
+            <p>Stop losing 15–25% on every new client booked through third-party directories.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-num">02 / SEO</div>
+            <h3>Google Maps Boost</h3>
+            <p>A fast dedicated domain ranks higher locally than a generic social link.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-num">03 / DATA</div>
+            <h3>Own Your Client List</h3>
+            <p>Automated SMS/email reminders reduce no-shows and keep repeat visits high.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-num">04 / BRAND</div>
+            <h3>Premium First Impression</h3>
+            <p>Customers trust and pay more for a shop that looks sharp online.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>Temple Bar Grooming Co. (Interactive Demo 02)</span>
+    <a href="../index.html">Built by Dublin Digital Craft →</a>
+  </footer>
+
+  <script>
+    (function () {
+      const state = {
+        service: 'Skin Fade & Style',
+        price: 35,
+        duration: '40 min',
+        barber: "Liam O'Connor",
+        slot: '10:30',
+        date: ''
+      };
+
+      const dateInput = document.getElementById('booking-date');
+      const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+      dateInput.value = tomorrow;
+      dateInput.min = new Date().toISOString().split('T')[0];
+      state.date = tomorrow;
+
+      function renderSummary() {
+        document.getElementById('booking-total').textContent = `€${state.price}`;
+        document.getElementById('sum-service').textContent = state.service;
+        document.getElementById('sum-duration').textContent = state.duration;
+        document.getElementById('sum-barber').textContent = state.barber;
+        document.getElementById('sum-datetime').textContent = `${state.date} · ${state.slot}`;
+      }
+
+      document.querySelectorAll('#service-options .option-card').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#service-options .option-card').forEach((b) => b.classList.remove('is-selected'));
+          btn.classList.add('is-selected');
+          state.service = btn.dataset.service;
+          state.price = Number(btn.dataset.price);
+          state.duration = btn.dataset.duration;
+          renderSummary();
+        });
+      });
+
+      document.querySelectorAll('#barber-options .option-card').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#barber-options .option-card').forEach((b) => b.classList.remove('is-selected'));
+          btn.classList.add('is-selected');
+          state.barber = btn.dataset.barber;
+          renderSummary();
+        });
+      });
+
+      document.querySelectorAll('#slot-grid .slot-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#slot-grid .slot-btn').forEach((b) => b.classList.remove('is-selected'));
+          btn.classList.add('is-selected');
+          state.slot = btn.dataset.slot;
+          renderSummary();
+        });
+      });
+
+      dateInput.addEventListener('change', () => {
+        state.date = dateInput.value || tomorrow;
+        renderSummary();
+      });
+
+      document.getElementById('confirm-booking-btn').addEventListener('click', () => {
+        const nameInput = document.getElementById('booking-name');
+        const guestName = nameInput.value.trim() || 'Guest';
+        const ref = `TB-${Math.floor(1000 + Math.random() * 9000)}`;
+        const feedback = document.getElementById('booking-feedback');
+        feedback.hidden = false;
+        feedback.textContent = `Confirmed for ${guestName}! Ref #${ref} — ${state.service} with ${state.barber} on ${state.date} at ${state.slot}.`;
+      });
+
+      renderSummary();
+    })();
+  </script>
+</body>
+</html>

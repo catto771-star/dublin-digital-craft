@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DublinFlow Heating &amp; Plumbing — 24/7 Emergency Plumber &amp; Instant Quote</title>
+  <meta name="description" content="Demo 01: High-converting website for Dublin plumbing and heating contractors with live EUR instant quote calculator." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="../styles/main.css" />
+  <link rel="stylesheet" href="./demos.css" />
+</head>
+<body>
+  <div class="demo-topbar">
+    <div class="container demo-topbar-inner">
+      <a href="../index.html" class="demo-back-link">← Back to Portfolio Hub</a>
+      <div class="demo-switcher" aria-label="Switch demo">
+        <a href="./dublinflow-plumbing.html" class="is-active">01 Plumbing</a>
+        <a href="./templebar-grooming.html">02 Booking</a>
+        <a href="./ops-portal.html">03 Ops Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="demo-header">
+    <div class="container demo-header-inner">
+      <div class="demo-brand">
+        <span class="brand-mark" aria-hidden="true">DF</span>
+        <span>DublinFlow Heating &amp; Plumbing</span>
+      </div>
+      <nav class="demo-nav" aria-label="Service navigation">
+        <a href="#quote">Instant Quote</a>
+        <a href="#services">Services</a>
+        <a href="#reviews">Dublin Reviews</a>
+      </nav>
+      <a href="#quote" class="btn btn-primary" id="plumbing-header-cta">Get Instant Estimate</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="container demo-hero-split">
+      <div>
+        <span class="hero-eyebrow">Serving Dublin 1 – 24 · RGI Registered</span>
+        <h1>Fast, reliable boiler &amp; emergency plumbing across Dublin.</h1>
+        <p>
+          Same-day callouts for burst pipes, boiler breakdowns, and bathroom renovations. Transparent upfront pricing with zero hidden callout surprises.
+        </p>
+        <div class="hero-actions">
+          <a href="#quote" class="btn btn-primary" id="plumbing-hero-quote-btn">Calculate Instant Quote</a>
+          <a href="tel:+35315550199" class="btn btn-secondary" id="plumbing-hero-call-btn">24/7 Line: (01) 555 0199</a>
+        </div>
+        <div class="trust-row">
+          <span><strong>4.9 ★</strong> (180+ Google Reviews)</span>
+          <span><strong>RGI &amp; SEAI</strong> Registered</span>
+          <span><strong>Under 60 min</strong> Dublin Dispatch</span>
+        </div>
+      </div>
+      <div class="hero-photo-frame">
+        <img src="../assets/dublin-plumbing-hero.jpg" alt="Modern Dublin bathroom and ideal gas boiler installation" />
+      </div>
+    </section>
+
+    <section class="section" id="quote">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Instant EUR Quote Estimator</h2>
+            <p class="section-subtitle">
+              Select your job type, property size, and urgency to see an instant guide price and book a callback.
+            </p>
+          </div>
+        </div>
+
+        <div class="quote-layout">
+          <form class="panel form-grid" id="plumbing-quote-form">
+            <div class="field">
+              <label for="job-type">Service Needed</label>
+              <select id="job-type" name="jobType">
+                <option value="boiler-service">Annual Gas Boiler Service</option>
+                <option value="leak-repair">Emergency Leak / Burst Pipe</option>
+                <option value="boiler-install">New High-Efficiency Boiler Install</option>
+                <option value="bathroom-fit">Bathroom Renovation / Fit-out</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="property-size">Property Size</label>
+              <select id="property-size" name="propertySize">
+                <option value="apartment">1–2 Bed Apartment</option>
+                <option value="house">3–4 Bed Semi-D / Townhouse</option>
+                <option value="commercial">Large Home / Commercial</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="urgency">Urgency</label>
+              <select id="urgency" name="urgency">
+                <option value="standard">Standard (Next 48 Hours)</option>
+                <option value="sameday">Same-Day Priority</option>
+                <option value="emergency">24/7 Emergency Callout</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="dublin-zone">Dublin Area / Eircode Prefix</label>
+              <select id="dublin-zone" name="zone">
+                <option value="D01-D08">Dublin City Centre (D01–D08)</option>
+                <option value="D09-D13">North Dublin (D09–D13 / Swords)</option>
+                <option value="D14-D18">South Dublin (D14–D18 / Dundrum)</option>
+                <option value="D15-D24">West Dublin (D15 / Tallaght / Lucan)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="client-name">Your Name</label>
+              <input id="client-name" type="text" placeholder="e.g. Conor Murphy" required />
+            </div>
+            <div class="field">
+              <label for="client-phone">Irish Mobile / Phone</label>
+              <input id="client-phone" type="tel" placeholder="e.g. 085 123 4567" required />
+            </div>
+            <div class="field field--full">
+              <button type="submit" class="btn btn-primary" id="submit-plumbing-quote">Lock In Estimate &amp; Request Callback</button>
+            </div>
+            <div class="field field--full">
+              <div class="feedback-banner" id="plumbing-feedback" hidden></div>
+            </div>
+          </form>
+
+          <aside class="estimate-box" aria-live="polite">
+            <span class="estimate-label">Live Guide Estimate</span>
+            <div class="estimate-range" id="estimate-price">€95 – €130</div>
+            <ul class="estimate-breakdown">
+              <li><span>Selected Service</span><strong id="summary-service">Annual Gas Boiler Service</strong></li>
+              <li><span>Property Tier</span><strong id="summary-property">1–2 Bed Apartment</strong></li>
+              <li><span>Dispatch Window</span><strong id="summary-urgency">Standard (48h)</strong></li>
+              <li><span>Service Zone</span><strong id="summary-zone">Dublin City Centre</strong></li>
+            </ul>
+            <p style="margin:0;font-size:0.84rem;color:hsl(215,18%,72%);">
+              Includes VAT &amp; RGI safety certificate where applicable. Final quote confirmed on-site before work begins.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Core Dublin Services</h2>
+        </div>
+        <div class="process-grid">
+          <div class="process-step">
+            <div class="step-num">01 / HEATING</div>
+            <h3>Boiler Servicing</h3>
+            <p>Full combustion check, flue analysis, and RGI certificate to keep warranties valid.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-num">02 / 24-7</div>
+            <h3>Emergency Leaks</h3>
+            <p>Rapid isolation and repair for burst pipes, immersion cylinders, and radiator valves.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-num">03 / UPGRADES</div>
+            <h3>Smart Heating</h3>
+            <p>Hive, Nest, and multi-zone valve installations to cut winter heating bills.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-num">04 / FIT-OUT</div>
+            <h3>Bathroom Suites</h3>
+            <p>Complete plumbing, power showers, underfloor heating, and brassware fitting.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>DublinFlow Heating &amp; Plumbing (Interactive Demo 01)</span>
+    <a href="../index.html">Built by Dublin Digital Craft →</a>
+  </footer>
+
+  <script>
+    (function () {
+      const baseRates = {
+        'boiler-service': [95, 130, 'Annual Gas Boiler Service'],
+        'leak-repair': [120, 210, 'Emergency Leak / Burst Pipe'],
+        'boiler-install': [2150, 2850, 'New Boiler Installation'],
+        'bathroom-fit': [1650, 3200, 'Bathroom Renovation / Fit-out']
+      };
+      const propertyMultiplier = {
+        apartment: [1.0, '1–2 Bed Apartment'],
+        house: [1.18, '3–4 Bed Townhouse'],
+        commercial: [1.4, 'Large Home / Commercial']
+      };
+      const urgencyAdd = {
+        standard: [0, 'Standard (48h)'],
+        sameday: [45, 'Same-Day Priority'],
+        emergency: [95, '24/7 Emergency']
+      };
+
+      const jobEl = document.getElementById('job-type');
+      const propEl = document.getElementById('property-size');
+      const urgEl = document.getElementById('urgency');
+      const zoneEl = document.getElementById('dublin-zone');
+      const formEl = document.getElementById('plumbing-quote-form');
+      const feedbackEl = document.getElementById('plumbing-feedback');
+
+      function updateEstimate() {
+        const [minB, maxB, serviceLabel] = baseRates[jobEl.value];
+        const [mult, propLabel] = propertyMultiplier[propEl.value];
+        const [extra, urgLabel] = urgencyAdd[urgEl.value];
+
+        const minTotal = Math.round(minB * mult + extra);
+        const maxTotal = Math.round(maxB * mult + extra);
+
+        document.getElementById('estimate-price').textContent = `€${minTotal.toLocaleString()} – €${maxTotal.toLocaleString()}`;
+        document.getElementById('summary-service').textContent = serviceLabel;
+        document.getElementById('summary-property').textContent = propLabel;
+        document.getElementById('summary-urgency').textContent = urgLabel;
+        document.getElementById('summary-zone').textContent = zoneEl.options[zoneEl.selectedIndex].text.split(' (')[0];
+      }
+
+      [jobEl, propEl, urgEl, zoneEl].forEach((el) => el.addEventListener('change', updateEstimate));
+      updateEstimate();
+
+      formEl.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('client-name').value.trim();
+        const phone = document.getElementById('client-phone').value.trim();
+        const price = document.getElementById('estimate-price').textContent;
+        const ref = `#DF-${Math.floor(1000 + Math.random() * 9000)}`;
+        feedbackEl.hidden = false;
+        feedbackEl.textContent = `Callback booked for ${name}! Reference ${ref} (${price}). Our Dublin dispatcher will call ${phone} within 15 minutes.`;
+      });
+    })();
+  </script>
+</body>
+</html>

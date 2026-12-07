@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dublin Digital Craft — Live Interactive Web & Software Demos</title>
+  <meta name="description" content="Live interactive portfolio demos built in Dublin, Ireland: high-converting local service websites, custom zero-fee booking systems, and full-stack operations portals." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">DC</span>
+        <span>Dublin Digital Craft</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#demos">Live Demos</a>
+        <a href="#process">How I Work</a>
+        <a href="#contact">Start a Project</a>
+      </nav>
+      <a href="#demos" class="nav-cta">Explore Demos</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <span class="hero-eyebrow">Based in Dublin, Ireland · GMT/IST</span>
+        <h1 class="hero-title">Websites and custom software built to win real clients.</h1>
+        <p class="hero-lead">
+          Don't judge by static screenshots. Click through three live, interactive demos below — from a high-converting Dublin trades site with an instant quote calculator, to a zero-commission booking system and a full-stack operations portal.
+        </p>
+        <div class="hero-actions">
+          <a href="#demos" class="btn btn-primary" id="hero-explore-btn">Try Interactive Demos</a>
+          <a href="#process" class="btn btn-secondary" id="hero-process-btn">See Delivery Process</a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Key differentiators">
+      <div class="container proof-strip">
+        <div class="proof-item">
+          <strong>Same-Timezone Delivery</strong>
+          <span>Based in Dublin for fast calls, EU/UK overlap, and clear accountability.</span>
+        </div>
+        <div class="proof-item">
+          <strong>Spec-Driven Engineering</strong>
+          <span>Scope, rules, and edge cases agreed upfront — zero guesswork or surprise costs.</span>
+        </div>
+        <div class="proof-item">
+          <strong>From Landing Page to SaaS</strong>
+          <span>One partner for marketing sites, booking engines, Stripe billing, and internal tools.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="demos">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Interactive Proof of Work</h2>
+            <p class="section-subtitle">
+              Every demo below is fully functional in your browser. Test the calculators, book a slot, and manage live job pipelines.
+            </p>
+          </div>
+        </div>
+
+        <div class="demo-grid">
+          <!-- Demo 1 -->
+          <article class="demo-card" id="card-demo-plumbing">
+            <div class="demo-media">
+              <img src="./assets/dublin-plumbing-hero.jpg" alt="Modern Dublin bathroom and boiler installation for DublinFlow Heating and Plumbing demo" />
+              <span class="demo-tag">Local Trades · Lead Gen</span>
+            </div>
+            <div class="demo-body">
+              <span class="demo-category">Demo 01 · Service Website</span>
+              <h3>DublinFlow Heating &amp; Plumbing</h3>
+              <p>
+                Built for local Dublin tradespeople losing emergency Google searches to competitors. Features a live EUR quote estimator and 60-second callback request.
+              </p>
+              <ul class="demo-features">
+                <li>Interactive boiler &amp; repair quote calculator</li>
+                <li>Dublin postcode coverage &amp; emergency CTA</li>
+                <li>Mobile-first layout &amp; trust credentials</li>
+              </ul>
+              <div class="demo-footer">
+                <span class="demo-price">Typical build: 5–7 days</span>
+                <a href="./demos/dublinflow-plumbing.html" class="btn btn-primary" id="open-demo-plumbing">Open Live Demo →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Demo 2 -->
+          <article class="demo-card" id="card-demo-barber">
+            <div class="demo-media">
+              <img src="./assets/templebar-barber-hero.jpg" alt="Interior of Temple Bar Grooming Co. boutique barbershop in Dublin" />
+              <span class="demo-tag">Booking Engine · Zero Fees</span>
+            </div>
+            <div class="demo-body">
+              <span class="demo-category">Demo 02 · Booking System</span>
+              <h3>Temple Bar Grooming Co.</h3>
+              <p>
+                Designed for barbershops, salons, and clinics tired of paying third-party app commissions. Includes a complete 3-step booking flow.
+              </p>
+              <ul class="demo-features">
+                <li>Service menu with live pricing &amp; duration</li>
+                <li>Barber selection &amp; real-time slot picker</li>
+                <li>Instant booking confirmation &amp; reference ID</li>
+              </ul>
+              <div class="demo-footer">
+                <span class="demo-price">Typical build: 7–10 days</span>
+                <a href="./demos/templebar-grooming.html" class="btn btn-primary" id="open-demo-barber">Open Live Demo →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Demo 3 -->
+          <article class="demo-card" id="card-demo-ops">
+            <div class="demo-media demo-media--ops" aria-hidden="true">
+              <div class="ops-mini-bar">
+                <span>LIFFEYOPS // PORTAL v2.4</span>
+                <span>LIVE STATE</span>
+              </div>
+              <div class="ops-mini-metrics">
+                <div class="ops-mini-box">
+                  <small>Pipeline Value</small>
+                  <strong>€14,850</strong>
+                </div>
+                <div class="ops-mini-box">
+                  <small>Active Jobs</small>
+                  <strong>12 Open</strong>
+                </div>
+              </div>
+              <span class="demo-tag">Web App · Operations</span>
+            </div>
+            <div class="demo-body">
+              <span class="demo-category">Demo 03 · Custom Web App</span>
+              <h3>LiffeyOps Client &amp; Job Portal</h3>
+              <p>
+                Replaces messy spreadsheets with a fast internal operations portal. Filter jobs, create new client orders, and update statuses with live KPI recalculation.
+              </p>
+              <ul class="demo-features">
+                <li>Real-time search &amp; status filtering</li>
+                <li>Add new jobs &amp; advance workflow stages</li>
+                <li>Persistent state &amp; revenue metrics</li>
+              </ul>
+              <div class="demo-footer">
+                <span class="demo-price">Typical build: 2–3 weeks</span>
+                <a href="./demos/ops-portal.html" class="btn btn-primary" id="open-demo-ops">Open Live Demo →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">How Every Project Is Delivered</h2>
+            <p class="section-subtitle">
+              Structured engineering from day one so you get predictable timelines, clean code, and zero surprises.
+            </p>
+          </div>
+        </div>
+        <div class="process-grid">
+          <div class="process-step">
+            <div class="step-num">01 / SPEC</div>
+            <h3>Clear Scope First</h3>
+            <p>We align on business goals, user flows, and what is out of scope before writing a single line of code.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-num">02 / BUILD</div>
+            <h3>Layered Milestones</h3>
+            <p>Core functionality goes live first with a staging link you can test on your phone in real time.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-num">03 / VERIFY</div>
+            <h3>Tested &amp; Secured</h3>
+            <p>Every form, route, and edge case is verified for mobile responsiveness, speed, and security.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-num">04 / HANDOVER</div>
+            <h3>Video &amp; Support</h3>
+            <p>You receive a short walkthrough video showing how to manage everything, plus 14-day post-launch support.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="cta-panel">
+          <div>
+            <h2>Want a custom version of one of these for your business?</h2>
+            <p>
+              Whether you need a high-converting site for your Dublin business or a custom web application from scratch, send a message with your goal and I'll reply with a clear plan.
+            </p>
+          </div>
+          <a href="./demos/dublinflow-plumbing.html#quote" class="btn btn-primary" id="cta-try-quote">Request a Free Mockup</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>© 2026 Dublin Digital Craft · Interactive Portfolio Suite</span>
+    <span>Built in Dublin, Ireland · Spec-Driven Web &amp; Software Development</span>
+  </footer>
+</body>
+</html>
